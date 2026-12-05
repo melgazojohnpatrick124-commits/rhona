@@ -75,6 +75,21 @@ Each teacher signs in with Google and sends scores from **their own Gmail**. Rho
 
 While the app is in Testing, Google shows teachers a "Google hasn't verified this app" screen when they sign in. They tap **Continue**. To remove that screen for everyone, submit the app for Google's verification. Send-only is a "sensitive" permission, not a "restricted" one, so the paid security assessment isn't needed.
 
+## Running it on GitHub Pages instead (free, no server)
+
+GitHub Pages serves the site at `https://<your-github-name>.github.io/rhona/`.
+
+**What works:** printed answer sheets read on the phone, sections, score sheets, Excel, the offline queue, the lock and backups. Gmail sending works too, once it's set up below.
+
+**What doesn't:** reading essays and short answers with Claude. GitHub Pages can't keep an API key secret, so `api/read.js` doesn't run there. Use Rhona on claude.ai, or the Vercel setup above, for those.
+
+**Gmail sending on GitHub Pages:**
+1. Follow step 4 above.
+2. For **Authorized JavaScript origins**, add `https://<your-github-name>.github.io`, with no `/rhona` and no slash at the end.
+3. Paste the Client ID into `rhona-config.json`, as `"googleClientId": "…apps.googleusercontent.com"`, and commit.
+
+The client ID is public by design, so it's safe in this file. Never put an API key in this repository.
+
 ## Differences from the claude.ai version
 
 - **Reading costs:** Claude reading is paid from your Anthropic account, not each teacher's own Claude plan.

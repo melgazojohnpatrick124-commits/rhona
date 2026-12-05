@@ -7,9 +7,9 @@
 (() => {
   'use strict';
   let cfgP = null;
-  const config = () => cfgP || (cfgP = fetch('/api/config', { cache: 'no-store' })
-    .then(r => r.ok ? r.json() : {})
-    .catch(() => ({})));
+  // Vercel answers api/config; on GitHub Pages (no server) the settings come from rhona-config.json
+  const getJson = u => fetch(u, { cache: 'no-store' }).then(r => r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : null).catch(() => null);
+  const config = () => cfgP || (cfgP = getJson('api/config').then(c => c || getJson('rhona-config.json')).then(c => c || {}));
 
   /* ---------- school passcode (optional; stops strangers using your Claude credit) ---------- */
   const PK = 'rhona-passcode';
@@ -61,7 +61,7 @@
       for (let attempt = 0; attempt < 2; attempt++) {
         let r;
         try {
-          r = await fetch('/api/read', {
+          r = await fetch('api/read', {
             method: 'POST', signal: opts.signal,
             headers: { 'Content-Type': 'application/json', 'X-Rhona-Passcode': pass },
             body: JSON.stringify({ prompt: String(prompt), images, tier: opts.modelTier === 'complex' ? 'complex' : 'fast' })
