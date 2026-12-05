@@ -75,6 +75,16 @@ Each teacher signs in with Google and sends scores from **their own Gmail**. Rho
 
 While the app is in Testing, Google shows teachers a "Google hasn't verified this app" screen when they sign in. They tap **Continue**. To remove that screen for everyone, submit the app for Google's verification. Send-only is a "sensitive" permission, not a "restricted" one, so the paid security assessment isn't needed.
 
+## Running it on Netlify (free plan allows selling)
+
+This folder works on Netlify as is: `netlify.toml` and `netlify/functions/` do the same job as `vercel.json` and `api/` do on Vercel.
+
+1. In Netlify, choose **Add new project → Import an existing project**, pick this GitHub repository, and deploy. The settings come from `netlify.toml`.
+2. Open **Project configuration → Environment variables** and add `ANTHROPIC_API_KEY`, `RHONA_PASSCODE` and, for Gmail, `GOOGLE_CLIENT_ID`, the same as in step 3 above. Make sure their scope includes **Functions**, then redeploy.
+3. For Gmail, add your Netlify address (for example `https://rhona-xxxx.netlify.app`) under **Authorized JavaScript origins** in Google Cloud.
+
+Netlify gives each paper up to 60 seconds to be read, which is enough for long essays.
+
 ## Running it on GitHub Pages instead (free, no server)
 
 GitHub Pages serves the site at `https://<your-github-name>.github.io/rhona/`.
