@@ -1,0 +1,8 @@
+{
+  "name": "rhona",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rhona test paper checker, Vercel version",
+  "type": "module",
+  "engines": { "node": ">=18" }
+}
