@@ -93,6 +93,13 @@ nav.steps a[aria-current=page]{border-color:var(--red);color:var(--red)}nav.step
   <div class="sgrp" id="sideSecs"></div>
   <button class="scol" id="sbCollapse" title="Collapse menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Collapse</span></button>
 </nav>
+<nav class="tabbar" id="tabbar" aria-label="Main">
+  <a class="tab" href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></a>
+  <a class="tab" href="#key" data-v="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3"/><path d="M9 12l2 2 4-4"/><path d="M9 17h6"/></svg><span>Answer key</span></a>
+  <a class="tab tabfab" href="#check" data-v="check" aria-label="Check papers"><span class="hexw"><span class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><b class="tbadge" id="tabQ" hidden></b></span><span>Check</span></a>
+  <a class="tab" href="#results" data-v="results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span>Results</span></a>
+  <button type="button" class="tab" id="tabMore" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><span>More</span></button>
+</nav>
 <div class="sscrim" id="sscrim" hidden></div>
 <div class="content">
 <!-- ============ HOME ============ -->
@@ -203,6 +210,21 @@ nav.steps a[aria-current=page]{border-color:var(--red);color:var(--red)}nav.step
 .lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px}
 .lock .box{width:min(360px,100%);text-align:center;display:grid;gap:12px}.lock .logo{width:72px;height:72px;margin:0 auto}
 .lock input{text-align:center;font-size:20px;letter-spacing:.15em}
+.tabbar{display:none}
+@media(max-width:900px){
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:18;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.07);padding:4px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-height:54px;padding:6px 2px 2px;border:0;background:none;color:var(--mut);font:inherit;font-size:11px;font-weight:700;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tab svg{width:24px;height:24px}.tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .tab[aria-current=page]{color:var(--red)}.tab:active svg{transform:scale(.92)}
+  .tab[aria-current=page]:not(.tabfab)::before{content:"";position:absolute;top:0;width:22px;height:3px;border-radius:0 0 3px 3px;background:var(--red)}
+  .tabfab .hexw{position:relative;margin-top:-30px;filter:drop-shadow(0 6px 10px rgba(212,36,27,.35))}
+  .tabfab .hex{display:grid;place-items:center;width:62px;height:62px;color:#fff;background:linear-gradient(160deg,#f05a4e,#c81e15);clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);transition:transform .15s}
+  .tabfab .hex svg{width:28px;height:28px}.tabfab:active .hex{transform:scale(.93)}
+  .tabfab[aria-current=page] .hex{background:linear-gradient(160deg,#ff6d61,#d4241b)}
+  .tbadge{position:absolute;top:2px;right:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--ink);color:var(--paper);font-size:11px;line-height:20px;text-align:center;border:2px solid var(--paper)}
+  .content{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  .toasts{bottom:calc(92px + env(safe-area-inset-bottom))!important}
+}
 .toasts{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:40;display:grid;gap:8px;width:min(520px,calc(100vw - 24px))}
 .toast{background:#1b2330;color:#fff;border-radius:10px;padding:12px 14px;font-size:15px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);display:flex;gap:10px;align-items:start;animation:fade .2s}
 .toast.bad{background:#9c1a13}.toast .tact{margin-left:auto;background:#fff;color:#1b2330;border:0;border-radius:8px;padding:6px 12px;font-weight:700;min-height:36px;cursor:pointer;flex:none}.toast button{margin-left:auto;background:none;border:0;color:#fff;font-size:18px;cursor:pointer;min-width:32px;min-height:32px}
@@ -426,7 +448,7 @@ nav.steps a[aria-current=page]{border-color:var(--red);color:var(--red)}nav.step
 .th button{position:absolute;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.68);color:#fff;cursor:pointer;font-size:16px;line-height:1}
 .th .rm{top:4px;right:4px}.th .rot{bottom:4px;right:4px}
 .th .wait{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--mut)}
-.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:16px;z-index:9;cursor:zoom-out}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:16px;z-index:19;cursor:zoom-out}
 .zoom img{max-width:100%;max-height:100%;background:#fff}
 .zoom button{position:absolute;top:12px;right:12px}
 .sheet{background:var(--paper);border:1px solid var(--line);border-radius:4px 12px 12px 4px;box-shadow:0 10px 30px -18px rgba(0,0,0,.4);padding:22px clamp(14px,3vw,30px) 26px clamp(44px,6vw,64px);position:relative;
@@ -744,7 +766,7 @@ const msg=(id,t,k='')=>{const e=$(id);e.textContent=t;e.className='msg '+k};
 /* ---------- routing ---------- */
 function show(){const v=(location.hash||'#home').slice(1);const ok=['home','key','check','results','privacy'].includes(v)?v:'home';
   for(const m of ['home','key','check','results','privacy'])$('#v-'+m).hidden=m!==ok;if(ok==='privacy')renderPrivacy();if(ok==='home')renderHome();
-  $$('.side a[data-v]').forEach(a=>{if(a.dataset.v===ok)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $$('.side a[data-v],.tabbar a[data-v]').forEach(a=>{if(a.dataset.v===ok)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});updTab();
   if(ok==='results')renderResults(); if(ok==='check'){renderNames();try{renderQueue()}catch(e){}} renderSub();}
 addEventListener('hashchange',show);
 
@@ -1349,7 +1371,8 @@ function renderMissing(){$('#bSec').textContent=secOf().name;const R=roster();if
   const miss=R.filter(r=>!have.has(nkey(r.name))).map(r=>{const p=splitName(r.name);return p.given?p.sur+', '+p.given:p.sur}).sort((a,b)=>a.localeCompare(b));
   $('#qMiss').textContent=miss.length?`No paper yet from ${miss.length} of ${R.length} in ${secOf().name} for ${S.title}: ${miss.join(' · ')}`:`Every student in ${secOf().name} has a paper for ${S.title}.`}
 function qScore(it){return it.c?withCur(it.c,()=>({s:score(),t:cur.total,u:cur.items.filter(i=>i.unsure).length})):null}
-function renderQueue(){if(LOADING){$('#qT').textContent='Queue';$('#qEmpty').hidden=true;$('#qList').innerHTML=Array.from({length:3},()=>`<li><div>${SK('55%',16)}${SK('80%',12)}${SK('30%',12)}</div><div>${SK('80px',36)}</div></li>`).join('');renderMissing();return}
+function updTab(){const b=$('#tabQ');if(!b)return;const n=typeof Q!=='undefined'&&Q?Q.length:0;b.hidden=!n;b.textContent=n>99?'99+':n;$('#tabbar a[data-v=check]').setAttribute('aria-label',n?`Check papers, ${n} waiting in the queue`:'Check papers')}
+function renderQueue(){try{updTab()}catch(e){}if(LOADING){$('#qT').textContent='Queue';$('#qEmpty').hidden=true;$('#qList').innerHTML=Array.from({length:3},()=>`<li><div>${SK('55%',16)}${SK('80%',12)}${SK('30%',12)}</div><div>${SK('80px',36)}</div></li>`).join('');renderMissing();return}
   const st={waiting:'Waiting to be checked',checking:'Checking…',review:'Open for review above'};
   $('#qT').textContent=Q.length?`Queue · ${Q.length} paper${Q.length>1?'s':''}`:'Queue';$('#qEmpty').hidden=Q.length>0;
   $('#qList').innerHTML=Q.map(it=>{const sc=qScore(it),sub=[esc(secOf(it.sec).name),it.pages.length+' page'+(it.pages.length>1?'s':''),esc(it.test)].join(' · ');
@@ -1494,7 +1517,7 @@ const hdrRO=new ResizeObserver(()=>document.documentElement.style.setProperty('-
 const mq=matchMedia('(max-width:900px)');
 function setSide(open){const app=$('#app');if(mq.matches){app.classList.toggle('open',open);$('#sscrim').hidden=!open;$('#sbToggle').setAttribute('aria-expanded',open)}else{app.classList.toggle('col',!open);S.sideCol=!open;save();$('#sbToggle').setAttribute('aria-expanded',open)}}
 $('#sbToggle').addEventListener('click',()=>{const app=$('#app');setSide(mq.matches?!app.classList.contains('open'):app.classList.contains('col'))});
-$('#sbCollapse').addEventListener('click',()=>setSide(false));$('#sscrim').addEventListener('click',()=>setSide(false));
+$('#sbCollapse').addEventListener('click',()=>setSide(false));$('#sscrim').addEventListener('click',()=>setSide(false));$('#tabMore').addEventListener('click',()=>setSide(true));
 $('#side').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.newsec){e.preventDefault();newSection();if(mq.matches)setSide(false);return}if(a.dataset.sec){e.preventDefault();setSec(a.dataset.sec);location.hash='#results'}if(mq.matches)setSide(false)});
 mq.addEventListener('change',()=>{$('#app').classList.remove('open');$('#sscrim').hidden=true;$('#app').classList.toggle('col',!mq.matches&&!!S.sideCol)});
 function renderSide(){$('#app').classList.toggle('col',!mq.matches&&!!S.sideCol);
